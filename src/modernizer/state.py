@@ -17,6 +17,7 @@ class PipelineState(TypedDict):
     schema_context: NotRequired[str | None]
     parsed_result: NotRequired[dict[str, Any]]
     semantic_report: NotRequired[dict[str, Any]]
+    generation_report: NotRequired[dict[str, Any]]
     generated_code: NotRequired[str]
     validation_report: NotRequired[dict[str, Any]]
     report: NotRequired[dict[str, Any]]
