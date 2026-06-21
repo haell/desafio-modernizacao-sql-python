@@ -1,0 +1,9 @@
+{
+  "dependencies": [
+    "."
+  ],
+  "graphs": {
+    "modernization_pipeline": "./src/modernizer/graph.py:graph"
+  },
+  "env": "./.env"
+}
