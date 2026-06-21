@@ -129,9 +129,9 @@ def extract_declared_variables(source_code: str) -> list[dict[str, str]]:
         return []
 
     variables = []
-    for raw_line in declare_match.group(1).splitlines():
-        line = raw_line.strip().rstrip(";")
-        if not line or line.upper().startswith("CURSOR"):
+    for raw_declaration in split_declarations(declare_match.group(1)):
+        line = raw_declaration.strip().rstrip(";")
+        if not line:
             continue
 
         tokens = line.split()
@@ -146,6 +146,29 @@ def extract_declared_variables(source_code: str) -> list[dict[str, str]]:
         )
 
     return variables
+
+
+def split_declarations(declare_block: str) -> list[str]:
+    """Separa declaracoes PL/pgSQL completas terminadas por ponto e virgula."""
+
+    declarations = []
+    current = []
+    quote_char = None
+
+    for char in declare_block:
+        current.append(char)
+
+        if char in {"'", '"'}:
+            quote_char = None if quote_char == char else char
+
+        if char == ";" and quote_char is None:
+            declarations.append("".join(current).strip())
+            current = []
+
+    if current and "".join(current).strip():
+        declarations.append("".join(current).strip())
+
+    return declarations
 
 
 def detect_statements(source_code: str) -> list[str]:
