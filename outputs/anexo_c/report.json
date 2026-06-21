@@ -1,0 +1,90 @@
+{
+  "parsing": {
+    "parse_ok": true,
+    "object_type": "procedure",
+    "name": "sp_atualizar_status_contas_inativas",
+    "parameters": [
+      {
+        "name": "p_dias",
+        "type": "INT",
+        "direction": "IN"
+      },
+      {
+        "name": "p_afetadas",
+        "type": "INT",
+        "direction": "OUT"
+      }
+    ],
+    "returns": null,
+    "declared_variables": [],
+    "detected_statements": [
+      "SELECT",
+      "INSERT",
+      "UPDATE",
+      "RAISE",
+      "EXCEPTION",
+      "GET DIAGNOSTICS",
+      "jsonb_build_object"
+    ]
+  },
+  "semantic_analysis": {
+    "analysis_ok": true,
+    "object_type": "procedure",
+    "name": "sp_atualizar_status_contas_inativas",
+    "input_parameters": [
+      {
+        "name": "p_dias",
+        "type": "INT",
+        "direction": "IN"
+      }
+    ],
+    "output_parameters": [
+      {
+        "name": "p_afetadas",
+        "type": "INT",
+        "direction": "OUT"
+      }
+    ],
+    "has_declared_variables": false,
+    "has_return_value": false,
+    "risks": [
+      {
+        "statement": "RAISE",
+        "risk": "raise_statement",
+        "message": "Comando RAISE identificado.",
+        "decision": "Mapear para excecao ou log em Python."
+      },
+      {
+        "statement": "EXCEPTION",
+        "risk": "exception_block",
+        "message": "Bloco de excecao identificado.",
+        "decision": "Mapear para tratamento de excecao em Python."
+      },
+      {
+        "statement": "GET DIAGNOSTICS",
+        "risk": "row_count",
+        "message": "Uso de GET DIAGNOSTICS identificado.",
+        "decision": "Usar rowcount da execucao SQL."
+      },
+      {
+        "statement": "jsonb_build_object",
+        "risk": "jsonb_usage",
+        "message": "Construcao JSONB identificada.",
+        "decision": "Mapear para JSON/dict quando a logica for tratada em Python."
+      }
+    ],
+    "recommended_strategy": "Gerar funcao Python com execucao SQL parametrizada e controle transacional."
+  },
+  "generation": {
+    "generation_ok": true,
+    "strategy": "Gerar funcao Python com execucao SQL parametrizada e controle transacional.",
+    "template": "sp_atualizar_status_contas_inativas"
+  },
+  "validation": {
+    "validation_ok": true,
+    "python_ast_valid": true,
+    "errors": []
+  },
+  "status": "success",
+  "errors": []
+}

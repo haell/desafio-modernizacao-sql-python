@@ -1,0 +1,104 @@
+{
+  "parsing": {
+    "parse_ok": true,
+    "object_type": "function",
+    "name": "sp_relatorio_mensal_cliente",
+    "parameters": [
+      {
+        "name": "p_cliente_id",
+        "type": "BIGINT",
+        "direction": "IN"
+      },
+      {
+        "name": "p_data_inicio",
+        "type": "DATE",
+        "direction": "IN"
+      },
+      {
+        "name": "p_data_fim",
+        "type": "DATE",
+        "direction": "IN"
+      }
+    ],
+    "returns": "TABLE ( mes_referencia DATE, total_creditos NUMERIC(18,2), total_debitos NUMERIC(18,2), saldo_consolidado NUMERIC(18,2), qtd_transacoes INT )",
+    "declared_variables": [
+      {
+        "name": "v_saldo_atual",
+        "type": "NUMERIC(18,2)"
+      }
+    ],
+    "detected_statements": [
+      "SELECT",
+      "RETURN",
+      "RETURN QUERY",
+      "RAISE",
+      "EXCEPTION",
+      "CASE",
+      "WITH RECURSIVE"
+    ]
+  },
+  "semantic_analysis": {
+    "analysis_ok": true,
+    "object_type": "function",
+    "name": "sp_relatorio_mensal_cliente",
+    "input_parameters": [
+      {
+        "name": "p_cliente_id",
+        "type": "BIGINT",
+        "direction": "IN"
+      },
+      {
+        "name": "p_data_inicio",
+        "type": "DATE",
+        "direction": "IN"
+      },
+      {
+        "name": "p_data_fim",
+        "type": "DATE",
+        "direction": "IN"
+      }
+    ],
+    "output_parameters": [],
+    "has_declared_variables": true,
+    "has_return_value": true,
+    "risks": [
+      {
+        "statement": "RETURN QUERY",
+        "risk": "set_returning_function",
+        "message": "Retorno tabular identificado.",
+        "decision": "Retornar lista de registros na funcao Python."
+      },
+      {
+        "statement": "RAISE",
+        "risk": "raise_statement",
+        "message": "Comando RAISE identificado.",
+        "decision": "Mapear para excecao ou log em Python."
+      },
+      {
+        "statement": "EXCEPTION",
+        "risk": "exception_block",
+        "message": "Bloco de excecao identificado.",
+        "decision": "Mapear para tratamento de excecao em Python."
+      },
+      {
+        "statement": "WITH RECURSIVE",
+        "risk": "recursive_cte",
+        "message": "CTE recursiva identificada.",
+        "decision": "Manter consulta SQL parametrizada para preservar semantica."
+      }
+    ],
+    "recommended_strategy": "Manter consulta principal em SQL parametrizado e retornar registros em Python."
+  },
+  "generation": {
+    "generation_ok": true,
+    "strategy": "Manter consulta principal em SQL parametrizado e retornar registros em Python.",
+    "template": "sp_relatorio_mensal_cliente"
+  },
+  "validation": {
+    "validation_ok": true,
+    "python_ast_valid": true,
+    "errors": []
+  },
+  "status": "success",
+  "errors": []
+}

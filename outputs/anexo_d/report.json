@@ -1,0 +1,112 @@
+{
+  "parsing": {
+    "parse_ok": true,
+    "object_type": "procedure",
+    "name": "sp_transferir_entre_contas",
+    "parameters": [
+      {
+        "name": "p_conta_origem",
+        "type": "BIGINT",
+        "direction": "IN"
+      },
+      {
+        "name": "p_conta_destino",
+        "type": "BIGINT",
+        "direction": "IN"
+      },
+      {
+        "name": "p_valor",
+        "type": "NUMERIC(18,2)",
+        "direction": "IN"
+      }
+    ],
+    "returns": null,
+    "declared_variables": [
+      {
+        "name": "v_saldo_origem",
+        "type": "NUMERIC(18,2)"
+      },
+      {
+        "name": "v_status_origem",
+        "type": "VARCHAR(20)"
+      },
+      {
+        "name": "v_status_destino",
+        "type": "VARCHAR(20)"
+      }
+    ],
+    "detected_statements": [
+      "SELECT",
+      "INSERT",
+      "UPDATE",
+      "RAISE",
+      "EXCEPTION",
+      "FOR UPDATE",
+      "jsonb_build_object"
+    ]
+  },
+  "semantic_analysis": {
+    "analysis_ok": true,
+    "object_type": "procedure",
+    "name": "sp_transferir_entre_contas",
+    "input_parameters": [
+      {
+        "name": "p_conta_origem",
+        "type": "BIGINT",
+        "direction": "IN"
+      },
+      {
+        "name": "p_conta_destino",
+        "type": "BIGINT",
+        "direction": "IN"
+      },
+      {
+        "name": "p_valor",
+        "type": "NUMERIC(18,2)",
+        "direction": "IN"
+      }
+    ],
+    "output_parameters": [],
+    "has_declared_variables": true,
+    "has_return_value": false,
+    "risks": [
+      {
+        "statement": "RAISE",
+        "risk": "raise_statement",
+        "message": "Comando RAISE identificado.",
+        "decision": "Mapear para excecao ou log em Python."
+      },
+      {
+        "statement": "EXCEPTION",
+        "risk": "exception_block",
+        "message": "Bloco de excecao identificado.",
+        "decision": "Mapear para tratamento de excecao em Python."
+      },
+      {
+        "statement": "FOR UPDATE",
+        "risk": "row_lock",
+        "message": "Bloqueio de linha identificado.",
+        "decision": "Preservar controle transacional na versao Python."
+      },
+      {
+        "statement": "jsonb_build_object",
+        "risk": "jsonb_usage",
+        "message": "Construcao JSONB identificada.",
+        "decision": "Mapear para JSON/dict quando a logica for tratada em Python."
+      }
+    ],
+    "recommended_strategy": "Gerar funcao Python com execucao SQL parametrizada e controle transacional."
+  },
+  "generation": {
+    "generation_ok": true,
+    "strategy": "Gerar funcao Python com execucao SQL parametrizada e controle transacional.",
+    "template": "sp_transferir_entre_contas"
+  },
+  "validation": {
+    "validation_ok": true,
+    "python_ast_valid": true,
+    "errors": []
+  },
+  "status": "success",
+  "errors": []
+}

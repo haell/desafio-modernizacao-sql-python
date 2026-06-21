@@ -1,0 +1,128 @@
+{
+  "parsing": {
+    "parse_ok": true,
+    "object_type": "procedure",
+    "name": "sp_processar_lote_taxas",
+    "parameters": [
+      {
+        "name": "p_data_referencia",
+        "type": "DATE",
+        "direction": "IN"
+      }
+    ],
+    "returns": null,
+    "declared_variables": [
+      {
+        "name": "cur_transacoes",
+        "type": "CURSOR FOR"
+      },
+      {
+        "name": "SELECT",
+        "type": "id, conta_origem_id, tipo, valor"
+      },
+      {
+        "name": "FROM",
+        "type": "transacoes"
+      },
+      {
+        "name": "WHERE",
+        "type": "DATE(data_transacao) = p_data_referencia"
+      },
+      {
+        "name": "AND",
+        "type": "status = 'EFETIVADA'"
+      },
+      {
+        "name": "AND",
+        "type": "tipo <> 'TARIFA'"
+      },
+      {
+        "name": "v_id",
+        "type": "BIGINT"
+      },
+      {
+        "name": "v_origem",
+        "type": "BIGINT"
+      },
+      {
+        "name": "v_tipo",
+        "type": "VARCHAR(20)"
+      },
+      {
+        "name": "v_valor",
+        "type": "NUMERIC(18,2)"
+      },
+      {
+        "name": "v_taxa",
+        "type": "NUMERIC(18,2)"
+      },
+      {
+        "name": "v_percentual",
+        "type": "NUMERIC(7,4)"
+      },
+      {
+        "name": "v_minimo",
+        "type": "NUMERIC(18,2)"
+      },
+      {
+        "name": "v_total_taxas",
+        "type": "NUMERIC(18,2) := 0"
+      },
+      {
+        "name": "v_count",
+        "type": "INT := 0"
+      }
+    ],
+    "detected_statements": [
+      "SELECT",
+      "INSERT",
+      "UPDATE",
+      "CURSOR",
+      "LOOP",
+      "CASE",
+      "jsonb_build_object"
+    ]
+  },
+  "semantic_analysis": {
+    "analysis_ok": true,
+    "object_type": "procedure",
+    "name": "sp_processar_lote_taxas",
+    "input_parameters": [
+      {
+        "name": "p_data_referencia",
+        "type": "DATE",
+        "direction": "IN"
+      }
+    ],
+    "output_parameters": [],
+    "has_declared_variables": true,
+    "has_return_value": false,
+    "risks": [
+      {
+        "statement": "CURSOR",
+        "risk": "cursor_explicit",
+        "message": "Cursor explicito identificado.",
+        "decision": "Avaliar traducao para consulta em lote ou manter SQL no banco."
+      },
+      {
+        "statement": "jsonb_build_object",
+        "risk": "jsonb_usage",
+        "message": "Construcao JSONB identificada.",
+        "decision": "Mapear para JSON/dict quando a logica for tratada em Python."
+      }
+    ],
+    "recommended_strategy": "Evitar traducao linha a linha quando houver alternativa em lote."
+  },
+  "generation": {
+    "generation_ok": true,
+    "strategy": "Evitar traducao linha a linha quando houver alternativa em lote.",
+    "template": "sp_processar_lote_taxas"
+  },
+  "validation": {
+    "validation_ok": true,
+    "python_ast_valid": true,
+    "errors": []
+  },
+  "status": "success",
+  "errors": []
+}
