@@ -58,7 +58,7 @@ Valida o codigo Python gerado com `ast.parse`.
 - A solucao nao implementa um tradutor completo de PL/pgSQL.
 - A geracao usa templates controlados para os anexos B a F.
 - CTE recursiva e consultas transacionais foram mantidas em SQL para preservar semantica.
-- O cursor do Anexo E foi traduzido para loop em Python; uma evolucao seria otimizar para processamento em lote.
+- O cursor do Anexo E foi traduzido para loop em Python como decisao de MVP, preservando a semantica da procedure original e mantendo a implementacao dentro do escopo. Essa abordagem pode gerar consultas repetidas para buscar a taxa vigente por transacao. Em uma evolucao, esse ponto deve ser otimizado com processamento em lote, pre-carregamento das taxas vigentes ou reescrita set-based no SQL.
 
 ## Estrutura
 
@@ -210,5 +210,5 @@ python -m ruff check .
 - Adicionar metricas automaticas de avaliacao.
 - Adicionar comparacao comportamental contra banco de teste.
 - Adicionar observabilidade com Langfuse.
-- Otimizar o processamento do Anexo E para lote.
+- Otimizar o processamento do Anexo E para reduzir consultas repetidas no loop.
 - Expandir a geracao para outros dialetos SQL.
