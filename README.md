@@ -111,11 +111,25 @@ Suba o PostgreSQL:
 docker compose up -d postgres
 ```
 
+Na primeira criacao do volume do PostgreSQL, o Docker Compose executa automaticamente:
+
+```text
+sql/001_create_modernization_history.sql
+```
+
+Esse script cria a tabela `modernization_history`.
+
 Verifique o banco:
 
 ```powershell
 docker compose ps
 docker compose exec -T postgres psql -U modernizer -d modernizer -c "\dt"
+```
+
+Para aplicar o script manualmente em um banco ja existente:
+
+```powershell
+docker compose exec -T postgres psql -U modernizer -d modernizer -f /docker-entrypoint-initdb.d/001_create_modernization_history.sql
 ```
 
 Execute a API:
