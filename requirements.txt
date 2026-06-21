@@ -1,0 +1,21 @@
+# API HTTP local.
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0
+
+# Modelos de entrada e saida da API.
+pydantic>=2.8.0
+pydantic-settings>=2.4.0
+
+# Orquestracao da pipeline como grafo.
+langgraph>=0.2.0
+langgraph-cli[inmem]>=0.1.0
+
+# Conexao com PostgreSQL.
+psycopg[binary]>=3.2.0
+
+# Parsing simples de SQL.
+sqlparse>=0.5.0
+
+# Testes e qualidade estatica.
+pytest>=8.3.0
+ruff>=0.6.0
