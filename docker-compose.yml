@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:17
+    container_name: modernizer_postgres
+    environment:
+      POSTGRES_DB: modernizer
+      POSTGRES_USER: modernizer
+      POSTGRES_PASSWORD: modernizer
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./sql/001_create_modernization_history.sql:/docker-entrypoint-initdb.d/001_create_modernization_history.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U modernizer -d modernizer"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:
