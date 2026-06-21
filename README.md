@@ -52,12 +52,14 @@ Valida o codigo Python gerado com `ast.parse`.
 - Regras simples de validacao foram traduzidas para Python.
 - Parametros `OUT` foram representados como `dict`.
 - Retornos tabulares foram representados como `list[dict]`.
+- As funcoes geradas assumem que a transacao e controlada pela camada chamadora ou pelo contexto da conexao recebida.
 
 ## Trade-offs
 
 - A solucao nao implementa um tradutor completo de PL/pgSQL.
 - A geracao usa templates controlados para os anexos B a F.
 - CTE recursiva e consultas transacionais foram mantidas em SQL para preservar semantica.
+- No Anexo D, os comandos `FOR UPDATE` foram preservados, mas `commit` e `rollback` ficam sob responsabilidade da camada que fornece a conexao. Em uma evolucao, as funcoes geradas poderiam receber um gerenciador transacional explicito.
 - O cursor do Anexo E foi traduzido para loop em Python como decisao de MVP, preservando a semantica da procedure original e mantendo a implementacao dentro do escopo. Essa abordagem pode gerar consultas repetidas para buscar a taxa vigente por transacao. Em uma evolucao, esse ponto deve ser otimizado com processamento em lote, pre-carregamento das taxas vigentes ou reescrita set-based no SQL.
 
 ## Estrutura
