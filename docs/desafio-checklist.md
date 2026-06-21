@@ -2,37 +2,37 @@
 
 ## Obrigatorio
 
-- [ ] Pipeline com pelo menos 4 etapas
-- [ ] Etapa de parsing
-- [ ] Etapa de analise semantica
-- [ ] Etapa de geracao de codigo Python 3.14
-- [ ] Etapa de validacao
-- [ ] LangGraph como orquestrador
-- [ ] Estado tipado no grafo LangGraph
-- [ ] Endpoint `POST /modernize`
-- [ ] Endpoint `GET /health`
-- [ ] PostgreSQL
-- [ ] Tabela `modernization_history`
-- [ ] Campo `id`
-- [ ] Campo `source_code`
-- [ ] Campo `generated_code`
-- [ ] Campo `report`
-- [ ] Campo `status`
-- [ ] Campo `created_at`
-- [ ] Persistencia de toda execucao da pipeline
-- [ ] README com descricao da pipeline
-- [ ] README com fluxo de modernizacao
-- [ ] README com instrucoes de execucao local
-- [ ] README com decisoes tecnicas
-- [ ] README com trade-offs
-- [ ] README com limitacoes conhecidas
-- [ ] README com desenho do grafo LangGraph
-- [ ] Execucao do Anexo B
-- [ ] Execucao do Anexo C
-- [ ] Execucao do Anexo D
-- [ ] Execucao do Anexo E
-- [ ] Execucao do Anexo F
-- [ ] Resultados da execucao dos anexos B a F
+- [x] Pipeline com pelo menos 4 etapas
+- [x] Etapa de parsing
+- [x] Etapa de analise semantica
+- [x] Etapa de geracao de codigo Python 3.14
+- [x] Etapa de validacao
+- [x] LangGraph como orquestrador
+- [x] Estado tipado no grafo LangGraph
+- [x] Endpoint `POST /modernize`
+- [x] Endpoint `GET /health`
+- [x] PostgreSQL
+- [x] Tabela `modernization_history`
+- [x] Campo `id`
+- [x] Campo `source_code`
+- [x] Campo `generated_code`
+- [x] Campo `report`
+- [x] Campo `status`
+- [x] Campo `created_at`
+- [x] Persistencia de toda execucao da pipeline
+- [x] README com descricao da pipeline
+- [x] README com fluxo de modernizacao
+- [x] README com instrucoes de execucao local
+- [x] README com decisoes tecnicas
+- [x] README com trade-offs
+- [x] README com limitacoes conhecidas
+- [x] README com desenho do grafo LangGraph
+- [x] Execucao do Anexo B
+- [x] Execucao do Anexo C
+- [x] Execucao do Anexo D
+- [x] Execucao do Anexo E
+- [x] Execucao do Anexo F
+- [x] Resultados da execucao dos anexos B a F
 
 ## Bonus
 
@@ -40,18 +40,18 @@
 - [ ] Traces por execucao da pipeline
 - [ ] Spans por no do grafo
 - [ ] Captura de tela dos traces
-- [ ] Testes com `pytest`
-- [ ] Checks de qualidade estatica
+- [x] Testes com `pytest`
+- [x] Checks de qualidade estatica
 - [ ] Metrica de avaliacao automatica da pipeline
 - [ ] Registro dos resultados da metrica
 - [ ] Endpoint ou notebook demonstrando a metrica
 
 ## Criterios de avaliacao
 
-- [ ] Funcionamento geral
-- [ ] Codigo e estrutura
-- [ ] Arquitetura do pipeline
-- [ ] Banco de dados
-- [ ] Escalabilidade
-- [ ] Documentacao
+- [x] Funcionamento geral
+- [x] Codigo e estrutura
+- [x] Arquitetura do pipeline
+- [x] Banco de dados
+- [x] Escalabilidade
+- [x] Documentacao
 - [ ] Bonus
