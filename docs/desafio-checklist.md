@@ -55,3 +55,17 @@
 - [x] Escalabilidade
 - [x] Documentacao
 - [ ] Bonus
+
+## Validacao final
+
+- [x] Corrigido `declared_variables` do `report.json` do Anexo E
+- [x] Confirmado que todos os `generated.py` passam em `ast.parse`
+- [x] Confirmado que `pytest` passa
+- [x] Confirmado que `ruff` passa
+- [x] Confirmado que o README ensina como criar `modernization_history`
+- [x] Confirmado que `outputs/anexo_b` ate `outputs/anexo_f` estao no repositorio
+- [x] Confirmado que `.env` real nao foi commitado
+- [x] Confirmado que `.env.example` esta commitado
+- [x] Confirmado que `docker compose up -d postgres` funciona
+- [x] Confirmado que `/health` responde
+- [x] Confirmado que `/modernize` salva no banco
